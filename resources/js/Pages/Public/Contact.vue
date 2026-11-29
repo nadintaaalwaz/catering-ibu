@@ -73,7 +73,7 @@ const steps = [
                 <!-- Teks -->
                 <div class="muncul w-full text-washi">
                     <p class="text-xs tracking-[0.2em] text-emas md:text-sm md:tracking-widest">
-                        お問い合わせ · Hubungi Kami
+                        ꦱꦼꦱꦩ꧀ꦧꦸꦔꦤ꧀ · Hubungi Kami
                     </p>
                     <h1 class="mt-2 font-display text-3xl leading-tight font-bold md:text-4xl">
                         Mari Ngobrol, Mari Pesan
