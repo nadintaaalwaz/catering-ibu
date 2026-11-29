@@ -18,13 +18,23 @@ const chat = computed(() =>
         <!-- Navbar -->
         <header class="navbar-gelap text-washi">
             <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-                <Link href="/" class="flex items-center gap-3">
-                    <img
-                        src="/images/logo.jpg"
-                        alt="Logo"
-                        class="h-11 w-11 rounded-full border-2 border-emas object-cover shadow-[0_0_14px_rgba(242,185,75,0.6)]"
-                    />
-                    <span class="font-display text-xl font-bold tracking-wide text-emas">
+                <Link href="/" class="relative inline-block px-7 py-1.5">
+                    <!-- motif kawung di belakang tulisan, memudar ke tepi -->
+                    <span
+                        class="pointer-events-none absolute -inset-x-3 -inset-y-1"
+                        style="
+                            background-image: url('/images/kawung-emas.svg');
+                            background-size: 36px 36px;
+                            opacity: 0.4;
+                            -webkit-mask-image: radial-gradient(ellipse at center, #000 20%, transparent 72%);
+                            mask-image: radial-gradient(ellipse at center, #000 20%, transparent 72%);
+                        "
+                    ></span>
+
+                    <span
+                        class="relative font-display text-2xl font-bold tracking-wide text-white"
+                        style="text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9), 0 0 16px rgba(242, 185, 75, 0.45)"
+                    >
                         {{ site?.business_name ?? 'Alwa Kue' }}
                     </span>
                 </Link>

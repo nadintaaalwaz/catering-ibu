@@ -39,7 +39,7 @@ const order = computed(() =>
                         {{ site?.about || 'Aneka kue dan nasi kotak untuk berbagai acara.' }}
                     </p>
                     <div class="mt-6 flex flex-wrap gap-3">
-                        <Link href="/menu" class="rounded-lg bg-torii px-5 py-2 font-medium text-white">
+                        <Link href="/menu"class="rounded-lg bg-emas px-5 py-2 font-medium text-black shadow-[0_0_16px_rgba(242,185,75,0.45)] hover:brightness-110">
                             Lihat Menu
                         </Link>
                         <a
