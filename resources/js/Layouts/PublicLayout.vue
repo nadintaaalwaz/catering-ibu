@@ -18,7 +18,7 @@ const chat = computed(() =>
         <!-- Navbar -->
         <header class="navbar-gelap text-washi">
             <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-                <Link href="/" class="relative inline-block px-7 py-1.5">
+                <Link href="/" class="relative inline-block px-4 py-1.5 sm:px-7">
                     <!-- motif kawung di belakang tulisan, memudar ke tepi -->
                     <span
                         class="pointer-events-none absolute -inset-x-3 -inset-y-1"
@@ -38,7 +38,7 @@ const chat = computed(() =>
                         {{ site?.business_name ?? 'Alwa Kue' }}
                     </span>
                 </Link>
-                <nav class="flex items-center gap-5 text-sm font-medium">
+                <nav class="flex items-center gap-4 text-[13px] font-medium sm:gap-5 sm:text-sm">
                     <Link href="/" class="hover:text-emas">Beranda</Link>
                     <Link href="/menu" class="hover:text-emas">Menu</Link>
                     <Link href="/kontak" class="hover:text-emas">Kontak</Link>
@@ -53,13 +53,13 @@ const chat = computed(() =>
             </div>
         </header>
 
-        <main class="mx-auto w-full max-w-5xl flex-1 px-4 py-8">
+        <main class="mx-auto w-full max-w-5xl flex-1 px-4 pt-6 pb-24 sm:pt-8">
             <slot />
         </main>
 
         <!-- Footer -->
         <footer class="footer-gelap text-washi/80">
-            <div class="mx-auto grid max-w-5xl gap-6 px-4 py-8 text-sm md:grid-cols-[auto_1fr_auto]">
+            <div class="mx-auto grid max-w-5xl justify-items-center gap-6 px-4 py-8 text-center text-sm md:grid-cols-[auto_1fr_auto] md:justify-items-start md:text-left">
                 <img
                     src="/images/logo.jpg"
                     alt="Logo"
@@ -73,7 +73,7 @@ const chat = computed(() =>
                     <p v-if="site?.opening_hours">Buka: {{ site.opening_hours }}</p>
                 </div>
 
-                <div class="flex flex-col gap-1">
+              <div class="flex flex-row gap-5 md:flex-col md:gap-1">  
                     <Link href="/menu" class="hover:text-emas">Menu</Link>
                     <Link href="/kontak" class="hover:text-emas">Kontak</Link>
                     <a

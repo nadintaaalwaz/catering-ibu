@@ -1,11 +1,27 @@
 <script setup>
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import { Head, Link, usePage } from '@inertiajs/vue3';
 import PublicLayout from '../../Layouts/PublicLayout.vue';
 import SectionTitle from '../../Components/SectionTitle.vue';
 import { waLink } from '../../utils.js';
 
 const site = computed(() => usePage().props.site);
+
+// Animasi logo saat diklik / disentuh
+const variasi = ['aksi-putar', 'aksi-lompat', 'aksi-goyang'];
+const urutan = ref(0);
+const aksi = ref('');
+const sinar = ref(false);
+
+const klikLogo = () => {
+    aksi.value = '';
+    sinar.value = false;
+    requestAnimationFrame(() => {
+        aksi.value = variasi[urutan.value % variasi.length];
+        sinar.value = true;
+        urutan.value++;
+    });
+};
 
 const chat = computed(() =>
     waLink(site.value, `Halo ${site.value?.business_name ?? ''}, saya ingin bertanya.`)
@@ -29,11 +45,7 @@ const igHandle = computed(() => {
     }
 });
 
-const maps = computed(
-    () =>
-        'https://www.google.com/maps/search/?api=1&query=' +
-        encodeURIComponent(site.value?.address ?? '')
-);
+const maps = 'https://maps.app.goo.gl/LWApGDPHdPLHFF4H8';
 
 const steps = [
     { title: 'Pilih menu', text: 'Lihat daftar kue dan nasi kotak, lalu tentukan jumlah yang kamu butuhkan.' },
@@ -53,13 +65,20 @@ const steps = [
                 style="background-image: url('/images/kawung-emas.svg'); background-size: 80px 80px; opacity: 0.5"
             ></div>
             <div class="hero-cahaya absolute inset-0"></div>
-            <div class="absolute inset-0 bg-linear-to-r from-black/70 via-black/25 to-transparent"></div>
+            <div class="absolute inset-0 bg-black/45 md:bg-transparent md:bg-linear-to-r md:from-black/70 md:via-black/25 md:to-transparent"></div>
 
-            <div class="relative grid items-center gap-6 px-6 py-10 md:grid-cols-[1fr_auto] md:px-10">
-                <div class="muncul text-washi">
-                    <p class="text-sm tracking-widest text-emas">お問い合わせ · Hubungi Kami</p>
-                    <h1 class="mt-2 font-display text-4xl font-bold">Mari Ngobrol, Mari Pesan</h1>
-                    <p class="mt-3 max-w-xl text-washi/85">
+            <div
+                class="relative flex flex-col-reverse items-center gap-6 px-5 py-8 text-center md:grid md:grid-cols-[1fr_auto] md:gap-8 md:px-10 md:py-10 md:text-left"
+            >
+                <!-- Teks -->
+                <div class="muncul w-full text-washi">
+                    <p class="text-xs tracking-[0.2em] text-emas md:text-sm md:tracking-widest">
+                        お問い合わせ · Hubungi Kami
+                    </p>
+                    <h1 class="mt-2 font-display text-3xl leading-tight font-bold md:text-4xl">
+                        Mari Ngobrol, Mari Pesan
+                    </h1>
+                    <p class="mx-auto mt-3 max-w-xl text-sm text-washi/85 md:mx-0 md:text-base">
                         Ada acara atau hajatan? Ceritakan kebutuhanmu, kami siapkan aneka kue dan nasi kotak
                         untuk meramaikannya.
                     </p>
@@ -67,30 +86,43 @@ const steps = [
                         :href="chat"
                         target="_blank"
                         rel="noopener"
-                        class="tombol-wa mt-6 inline-block rounded-lg bg-green-600 px-6 py-2.5 font-medium text-white"
+                        class="tombol-wa mt-5 inline-block rounded-lg bg-green-600 px-5 py-2 text-sm font-medium text-white md:mt-6 md:px-6 md:py-2.5 md:text-base"
                     >
                         Chat via WhatsApp
                     </a>
                 </div>
 
-                <!-- Logo dengan lampu bersinar -->
-                <div class="relative mx-auto h-36 w-36 md:h-44 md:w-44">
+                <!-- Logo dengan lampu bersinar (ketuk untuk animasi) -->
+                <div class="relative h-32 w-32 flex-none md:h-44 md:w-44">
                     <div class="lampu"></div>
-                    <img
-                        src="/images/logo.jpg"
-                        alt="Logo Alwa Kue"
-                        class="relative z-10 h-full w-full rounded-full border-4 border-emas object-cover shadow-2xl"
-                    />
+
+                    <button
+                        type="button"
+                        class="logo-tombol relative z-10 h-full w-full rounded-full"
+                        aria-label="Logo Alwa Kue, ketuk untuk animasi"
+                        @click="klikLogo"
+                    >
+                        <img
+                            src="/images/logo.jpg"
+                            alt="Logo Alwa Kue"
+                            class="h-full w-full rounded-full border-4 border-emas object-cover shadow-2xl"
+                            :class="aksi"
+                            @animationend="aksi = ''"
+                        />
+                    </button>
+
+                    <!-- cincin cahaya yang melebar -->
+                    <span v-if="sinar" class="gelombang" @animationend="sinar = false"></span>
                 </div>
             </div>
         </section>
 
         <!-- Kartu info -->
-        <section class="mt-8 grid gap-5 md:grid-cols-2">
+        <section class="mt-6 grid gap-4 md:mt-8 md:grid-cols-2 md:gap-5">
             <!-- WhatsApp -->
-            <article class="kartu muncul rounded-xl border border-soga/20 bg-kertas p-6 shadow-sm" style="--d: 0.1s">
+            <article class="kartu muncul rounded-xl border border-soga/20 bg-kertas p-5 shadow-sm md:p-6" style="--d: 0.1s">
                 <div class="flex items-start gap-4">
-                    <span class="ikon grid h-12 w-12 flex-none place-items-center rounded-full bg-kayu-gelap text-emas">
+                    <span class="ikon grid h-11 w-11 flex-none place-items-center rounded-full bg-kayu-gelap text-emas md:h-12 md:w-12">
                         <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20l1.2-5.2A8.4 8.4 0 1 1 21 11.5Z" />
                         </svg>
@@ -103,7 +135,7 @@ const steps = [
                             :href="chat"
                             target="_blank"
                             rel="noopener"
-                            class="mt-3 inline-block rounded-lg bg-green-600 px-4 py-2 text-sm font-medium text-white hover:bg-green-700"
+                            class="mt-3 block w-full rounded-lg bg-green-600 px-4 py-2.5 text-center text-sm font-medium text-white hover:bg-green-700 sm:inline-block sm:w-auto"
                         >
                             Chat sekarang
                         </a>
@@ -114,11 +146,11 @@ const steps = [
             <!-- Alamat -->
             <article
                 v-if="site?.address"
-                class="kartu muncul rounded-xl border border-soga/20 bg-kertas p-6 shadow-sm"
+                class="kartu muncul rounded-xl border border-soga/20 bg-kertas p-5 shadow-sm md:p-6"
                 style="--d: 0.2s"
             >
                 <div class="flex items-start gap-4">
-                    <span class="ikon grid h-12 w-12 flex-none place-items-center rounded-full bg-kayu-gelap text-emas">
+                    <span class="ikon grid h-11 w-11 flex-none place-items-center rounded-full bg-kayu-gelap text-emas md:h-12 md:w-12">
                         <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z" />
                             <circle cx="12" cy="10" r="2.5" />
@@ -126,12 +158,12 @@ const steps = [
                     </span>
                     <div class="min-w-0 flex-1">
                         <h2 class="font-display text-xl text-kon">Alamat</h2>
-                        <p class="mt-1 text-soga">{{ site.address }}</p>
+                        <p class="mt-1 break-words text-soga">{{ site.address }}</p>
                         <a
                             :href="maps"
                             target="_blank"
                             rel="noopener"
-                            class="mt-3 inline-block rounded-lg border border-emas px-4 py-2 text-sm font-medium text-soga hover:bg-emas hover:text-black"
+                            class="mt-3 block w-full rounded-lg border border-emas px-4 py-2.5 text-center text-sm font-medium text-soga hover:bg-emas hover:text-black sm:inline-block sm:w-auto"
                         >
                             Buka di Google Maps
                         </a>
@@ -142,11 +174,11 @@ const steps = [
             <!-- Jam operasional -->
             <article
                 v-if="site?.opening_hours"
-                class="kartu muncul rounded-xl border border-soga/20 bg-kertas p-6 shadow-sm"
+                class="kartu muncul rounded-xl border border-soga/20 bg-kertas p-5 shadow-sm md:p-6"
                 style="--d: 0.3s"
             >
                 <div class="flex items-start gap-4">
-                    <span class="ikon grid h-12 w-12 flex-none place-items-center rounded-full bg-kayu-gelap text-emas">
+                    <span class="ikon grid h-11 w-11 flex-none place-items-center rounded-full bg-kayu-gelap text-emas md:h-12 md:w-12">
                         <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                             <circle cx="12" cy="12" r="9" />
                             <path d="M12 7v5l3 2" />
@@ -163,11 +195,11 @@ const steps = [
             <!-- Instagram -->
             <article
                 v-if="site?.instagram_url"
-                class="kartu muncul rounded-xl border border-soga/20 bg-kertas p-6 shadow-sm"
+                class="kartu muncul rounded-xl border border-soga/20 bg-kertas p-5 shadow-sm md:p-6"
                 style="--d: 0.4s"
             >
                 <div class="flex items-start gap-4">
-                    <span class="ikon grid h-12 w-12 flex-none place-items-center rounded-full bg-kayu-gelap text-emas">
+                    <span class="ikon grid h-11 w-11 flex-none place-items-center rounded-full bg-kayu-gelap text-emas md:h-12 md:w-12">
                         <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                             <rect x="3" y="3" width="18" height="18" rx="5" />
                             <circle cx="12" cy="12" r="4" />
@@ -182,7 +214,7 @@ const steps = [
                             :href="site.instagram_url"
                             target="_blank"
                             rel="noopener"
-                            class="mt-3 inline-block rounded-lg border border-emas px-4 py-2 text-sm font-medium text-soga hover:bg-emas hover:text-black"
+                            class="mt-3 block w-full rounded-lg border border-emas px-4 py-2.5 text-center text-sm font-medium text-soga hover:bg-emas hover:text-black sm:inline-block sm:w-auto"
                         >
                             Kunjungi Instagram
                         </a>
@@ -192,27 +224,31 @@ const steps = [
         </section>
 
         <!-- Cara memesan -->
-        <section class="mt-12">
+        <section class="mt-10 md:mt-12">
             <SectionTitle title="Cara Memesan" sub="Mudah, hanya tiga langkah" />
-            <ol class="grid gap-4 md:grid-cols-3">
+            <ol class="grid gap-3 md:grid-cols-3 md:gap-4">
                 <li
                     v-for="(s, i) in steps"
                     :key="i"
-                    class="kartu muncul rounded-xl border border-soga/20 bg-kertas p-5 shadow-sm"
+                    class="kartu muncul flex items-start gap-4 rounded-xl border border-soga/20 bg-kertas p-4 shadow-sm md:block md:p-5"
                     :style="`--d: ${0.5 + i * 0.15}s`"
                 >
-                    <span class="grid h-10 w-10 place-items-center rounded-full bg-emas font-display text-lg font-bold text-black">
+                    <span
+                        class="grid h-10 w-10 flex-none place-items-center rounded-full bg-emas font-display text-lg font-bold text-black"
+                    >
                         {{ i + 1 }}
                     </span>
-                    <h3 class="mt-3 text-lg text-kon">{{ s.title }}</h3>
-                    <p class="mt-1 text-sm text-soga/80">{{ s.text }}</p>
+                    <div>
+                        <h3 class="text-lg text-kon md:mt-3">{{ s.title }}</h3>
+                        <p class="mt-1 text-sm text-soga/80">{{ s.text }}</p>
+                    </div>
                 </li>
             </ol>
 
             <div class="mt-6">
                 <Link
                     href="/menu"
-                    class="inline-block rounded-lg bg-emas px-5 py-2 font-medium text-black hover:brightness-110"
+                    class="block w-full rounded-lg bg-emas px-5 py-2.5 text-center font-medium text-black hover:brightness-110 sm:inline-block sm:w-auto"
                 >
                     Lihat Menu
                 </Link>
@@ -257,29 +293,125 @@ const steps = [
     animation: denyut 2.2s infinite;
 }
 
-/* Kartu terangkat saat disentuh */
-.kartu {
+/* Kartu terangkat saat disentuh (hanya perangkat dengan mouse) */
+.kartu,
+.ikon {
     transition:
         transform 0.25s ease,
         box-shadow 0.25s ease,
         border-color 0.25s ease;
 }
 
-.kartu:hover {
-    transform: translateY(-6px);
-    border-color: #c9a24b;
-    box-shadow: 0 14px 30px -12px rgba(201, 162, 75, 0.55);
+@media (hover: hover) {
+    .kartu:hover {
+        transform: translateY(-6px);
+        border-color: #c9a24b;
+        box-shadow: 0 14px 30px -12px rgba(201, 162, 75, 0.55);
+    }
+
+    .kartu:hover .ikon {
+        transform: rotate(-8deg) scale(1.1);
+    }
 }
 
-.ikon {
-    transition: transform 0.25s ease;
+/* Logo yang bisa diklik */
+.logo-tombol {
+    cursor: pointer;
+    perspective: 700px;
+    -webkit-tap-highlight-color: transparent;
 }
 
-.kartu:hover .ikon {
-    transform: rotate(-8deg) scale(1.1);
+.logo-tombol:focus-visible {
+    outline: 3px solid #f2b94b;
+    outline-offset: 4px;
 }
 
-/* Hormati pengguna yang mematikan animasi di perangkatnya */
+@keyframes putar {
+    0% {
+        transform: rotateY(0deg) scale(1);
+    }
+    50% {
+        transform: rotateY(180deg) scale(1.18);
+    }
+    100% {
+        transform: rotateY(360deg) scale(1);
+    }
+}
+
+@keyframes lompat {
+    0%,
+    100% {
+        transform: translateY(0) scale(1, 1);
+    }
+    20% {
+        transform: translateY(0) scale(1.12, 0.88);
+    }
+    50% {
+        transform: translateY(-26px) scale(0.95, 1.06);
+    }
+    75% {
+        transform: translateY(0) scale(1.1, 0.9);
+    }
+}
+
+@keyframes goyang {
+    0%,
+    100% {
+        transform: rotate(0deg);
+    }
+    15% {
+        transform: rotate(-14deg) scale(1.08);
+    }
+    30% {
+        transform: rotate(12deg) scale(1.08);
+    }
+    45% {
+        transform: rotate(-9deg);
+    }
+    60% {
+        transform: rotate(6deg);
+    }
+    75% {
+        transform: rotate(-3deg);
+    }
+}
+
+.aksi-putar {
+    animation: putar 0.9s ease-in-out;
+}
+
+.aksi-lompat {
+    animation: lompat 0.7s ease-out;
+}
+
+.aksi-goyang {
+    animation: goyang 0.8s ease-in-out;
+}
+
+@keyframes gelombang {
+    from {
+        transform: scale(1);
+        opacity: 0.85;
+    }
+    to {
+        transform: scale(1.75);
+        opacity: 0;
+    }
+}
+
+.gelombang {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    border-radius: 9999px;
+    border: 3px solid #f2b94b;
+    box-shadow: 0 0 22px rgba(242, 185, 75, 0.7);
+    animation: gelombang 0.8s ease-out forwards;
+}
+
+/* Hormati pengguna yang mematikan animasi di perangkatnya.
+   Animasi logo tidak dimatikan karena hanya jalan saat diketuk. */
 @media (prefers-reduced-motion: reduce) {
     .muncul {
         opacity: 1;
@@ -288,10 +420,6 @@ const steps = [
 
     .tombol-wa {
         animation: none;
-    }
-
-    .kartu:hover {
-        transform: none;
     }
 }
 </style>
