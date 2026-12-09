@@ -2,6 +2,7 @@
 import { computed } from 'vue';
 import { Link, usePage } from '@inertiajs/vue3';
 import { waLink } from '../utils.js';
+import { bunyi } from '../suara.js';
 
 const page = usePage();
 const site = computed(() => page.props.site);
@@ -94,7 +95,7 @@ const chat = computed(() =>
 
         <!-- Tombol WhatsApp mengambang -->
         <a
-            :href="chat"
+            :href="chat" @click="bunyi('wa')"
             target="_blank"
             rel="noopener"
             class="fixed right-4 bottom-4 rounded-full bg-green-600 px-5 py-3 text-sm font-semibold text-white shadow-lg hover:bg-green-700"

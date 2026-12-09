@@ -79,6 +79,12 @@ const daftar = {
         nada(220, 0.22, 0.07, 'sawtooth', 150);
         nada(220, 0.22, 0.07, 'sawtooth', 150, 0.26);
     },
+        // menuju WhatsApp: pop pendek + dua dentingan naik
+    wa: () => {
+        nada(520, 0.09, 0.2, 'sine', 900);
+        nada(1175, 0.22, 0.14, 'sine', null, 0.1);
+        nada(1568, 0.38, 0.11, 'sine', null, 0.2);
+    },
 };
 
 export const bunyi = (nama) => {

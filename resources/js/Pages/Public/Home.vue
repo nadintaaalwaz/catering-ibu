@@ -5,6 +5,7 @@ import PublicLayout from '../../Layouts/PublicLayout.vue';
 import MenuCard from '../../Components/MenuCard.vue';
 import SectionTitle from '../../Components/SectionTitle.vue';
 import { waLink } from '../../utils.js';
+import { bunyi } from '../../suara.js';
 
 defineProps({
     featured: Array,
@@ -43,7 +44,7 @@ const order = computed(() =>
                             Lihat Menu
                         </Link>
                         <a
-                            :href="order"
+                            :href="order" @click="bunyi('wa')"
                             target="_blank"
                             rel="noopener"
                             class="rounded-lg bg-green-600 px-5 py-2 font-medium text-white"

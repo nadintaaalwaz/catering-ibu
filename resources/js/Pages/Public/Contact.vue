@@ -4,6 +4,7 @@ import { Head, Link, usePage } from '@inertiajs/vue3';
 import PublicLayout from '../../Layouts/PublicLayout.vue';
 import SectionTitle from '../../Components/SectionTitle.vue';
 import { waLink } from '../../utils.js';
+import { bunyi } from '../../suara.js';
 
 const site = computed(() => usePage().props.site);
 
