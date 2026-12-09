@@ -17,50 +17,59 @@ const submit = () => {
 <template>
     <Head title="Login Admin" />
 
-    <div class="flex min-h-screen items-center justify-center bg-stone-100 p-4">
-        <form
-            @submit.prevent="submit"
-            class="w-full max-w-sm space-y-4 rounded-xl bg-white p-6 shadow"
-        >
-            <h1 class="text-center text-2xl font-bold">Login Admin</h1>
+    <div class="relative flex min-h-screen items-center justify-center overflow-hidden bg-kayu-gelap p-4">
+        <div
+            class="absolute inset-0"
+            style="background-image: url('/images/kawung-emas.svg'); background-size: 80px 80px; opacity: 0.45"
+        ></div>
+        <div
+            class="absolute inset-0"
+            style="background: radial-gradient(circle at 50% 30%, rgba(242, 185, 75, 0.3), transparent 60%)"
+        ></div>
+        <div class="absolute inset-0 bg-black/40"></div>
 
-            <div>
-                <label class="mb-1 block text-sm font-medium">Email</label>
-                <input
-                    v-model="form.email"
-                    type="email"
-                    class="w-full rounded-lg border border-stone-300 px-3 py-2"
-                    autofocus
+        <div class="relative w-full max-w-sm">
+            <!-- Logo dengan lampu -->
+            <div class="relative mx-auto mb-6 h-24 w-24">
+                <div class="lampu"></div>
+                <img
+                    src="/images/logo.jpg"
+                    alt="Logo Alwa Kue"
+                    class="relative z-10 h-full w-full rounded-full border-4 border-emas object-cover shadow-2xl"
                 />
-                <p v-if="form.errors.email" class="mt-1 text-sm text-red-600">
-                    {{ form.errors.email }}
-                </p>
             </div>
 
-            <div>
-                <label class="mb-1 block text-sm font-medium">Password</label>
-                <input
-                    v-model="form.password"
-                    type="password"
-                    class="w-full rounded-lg border border-stone-300 px-3 py-2"
-                />
-                <p v-if="form.errors.password" class="mt-1 text-sm text-red-600">
-                    {{ form.errors.password }}
-                </p>
-            </div>
-
-            <label class="flex items-center gap-2 text-sm">
-                <input v-model="form.remember" type="checkbox" />
-                Ingat saya
-            </label>
-
-            <button
-                type="submit"
-                :disabled="form.processing"
-                class="w-full rounded-lg bg-stone-800 py-2 font-medium text-white disabled:opacity-50"
+            <h1
+                class="mb-4 text-center font-display text-2xl font-bold text-white"
+                style="text-shadow: 0 0 16px rgba(242, 185, 75, 0.5)"
             >
-                Masuk
-            </button>
-        </form>
+                Panel Admin
+            </h1>
+
+            <form @submit.prevent="submit" class="panel space-y-4 p-6">
+                <div>
+                    <label class="label-admin">Email</label>
+                    <input v-model="form.email" type="email" class="input-admin" autofocus />
+                    <p v-if="form.errors.email" class="error-admin">{{ form.errors.email }}</p>
+                </div>
+
+                <div>
+                    <label class="label-admin">Password</label>
+                    <input v-model="form.password" type="password" class="input-admin" />
+                    <p v-if="form.errors.password" class="error-admin">{{ form.errors.password }}</p>
+                </div>
+
+                <label class="flex items-center gap-2 text-sm text-soga">
+                    <input v-model="form.remember" type="checkbox" class="h-4 w-4 accent-emas" />
+                    Ingat saya
+                </label>
+
+                <button type="submit" :disabled="form.processing" class="btn btn-emas w-full py-2.5">
+                    Masuk
+                </button>
+            </form>
+
+            <p class="mt-4 text-center text-xs text-washi/60">Khusus pengelola Alwa Kue</p>
+        </div>
     </div>
 </template>

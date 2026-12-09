@@ -2,6 +2,7 @@
 import { ref } from 'vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
 import AdminLayout from '../../../Layouts/AdminLayout.vue';
+import PageHeader from '../../../Components/PageHeader.vue';
 
 const props = defineProps({
     menu: Object,
@@ -45,108 +46,101 @@ const submit = () => {
     <Head :title="menu ? 'Ubah Menu' : 'Tambah Menu'" />
 
     <AdminLayout>
-        <h1 class="mb-4 text-2xl font-bold">{{ menu ? 'Ubah Menu' : 'Tambah Menu' }}</h1>
+        <PageHeader
+            :title="menu ? 'Ubah Menu' : 'Tambah Menu'"
+            sub="Isi data dengan jelas agar pelanggan mudah memesan"
+        />
 
-        <form @submit.prevent="submit" class="max-w-2xl space-y-4 rounded-xl bg-white p-6 shadow">
+        <form @submit.prevent="submit" class="panel max-w-2xl space-y-5 p-5 md:p-6">
             <div>
-                <label class="mb-1 block text-sm font-medium">Kategori</label>
-                <select
-                    v-model="form.category_id"
-                    class="w-full rounded-lg border border-stone-300 px-3 py-2"
-                >
+                <label class="label-admin">Kategori</label>
+                <select v-model="form.category_id" class="input-admin">
                     <option v-for="c in categories" :key="c.id" :value="c.id">{{ c.name }}</option>
                 </select>
-                <p v-if="form.errors.category_id" class="mt-1 text-sm text-red-600">
-                    {{ form.errors.category_id }}
-                </p>
+                <p v-if="form.errors.category_id" class="error-admin">{{ form.errors.category_id }}</p>
             </div>
 
             <div>
-                <label class="mb-1 block text-sm font-medium">Nama menu</label>
-                <input
-                    v-model="form.name"
-                    type="text"
-                    class="w-full rounded-lg border border-stone-300 px-3 py-2"
-                />
-                <p v-if="form.errors.name" class="mt-1 text-sm text-red-600">{{ form.errors.name }}</p>
+                <label class="label-admin">Nama menu</label>
+                <input v-model="form.name" type="text" class="input-admin" />
+                <p v-if="form.errors.name" class="error-admin">{{ form.errors.name }}</p>
             </div>
 
             <div>
-                <label class="mb-1 block text-sm font-medium">Deskripsi</label>
+                <label class="label-admin">Deskripsi</label>
                 <textarea
                     v-model="form.description"
                     rows="3"
-                    class="w-full rounded-lg border border-stone-300 px-3 py-2"
+                    class="input-admin"
                     placeholder="Isi paket, ukuran, dll."
                 ></textarea>
-                <p v-if="form.errors.description" class="mt-1 text-sm text-red-600">
-                    {{ form.errors.description }}
-                </p>
+                <p v-if="form.errors.description" class="error-admin">{{ form.errors.description }}</p>
             </div>
 
             <div class="grid grid-cols-2 gap-4">
                 <div>
-                    <label class="mb-1 block text-sm font-medium">Harga (Rp)</label>
-                    <input
-                        v-model="form.price"
-                        type="number"
-                        min="0"
-                        class="w-full rounded-lg border border-stone-300 px-3 py-2"
-                    />
-                    <p v-if="form.errors.price" class="mt-1 text-sm text-red-600">{{ form.errors.price }}</p>
+                    <label class="label-admin">Harga (Rp)</label>
+                    <input v-model="form.price" type="number" min="0" class="input-admin" />
+                    <p v-if="form.errors.price" class="error-admin">{{ form.errors.price }}</p>
                 </div>
                 <div>
-                    <label class="mb-1 block text-sm font-medium">Minimal pesan</label>
-                    <input
-                        v-model="form.min_order"
-                        type="number"
-                        min="1"
-                        class="w-full rounded-lg border border-stone-300 px-3 py-2"
-                    />
-                    <p v-if="form.errors.min_order" class="mt-1 text-sm text-red-600">
-                        {{ form.errors.min_order }}
-                    </p>
+                    <label class="label-admin">Minimal pesan</label>
+                    <input v-model="form.min_order" type="number" min="1" class="input-admin" />
+                    <p v-if="form.errors.min_order" class="error-admin">{{ form.errors.min_order }}</p>
                 </div>
             </div>
 
             <div>
-                <label class="mb-1 block text-sm font-medium">Foto</label>
-                <img
-                    v-if="preview"
-                    :src="preview"
-                    alt="Pratinjau"
-                    class="mb-2 h-40 w-40 rounded-lg object-cover"
-                />
-                <input
-                    type="file"
-                    accept="image/jpeg,image/png,image/webp"
-                    @change="onFile"
-                    class="block w-full text-sm"
-                />
-                <p class="mt-1 text-xs text-stone-500">JPG, PNG, atau WEBP, maksimal 4 MB.</p>
-                <p v-if="form.errors.image" class="mt-1 text-sm text-red-600">{{ form.errors.image }}</p>
+                <label class="label-admin">Foto</label>
+                <div class="flex flex-wrap items-start gap-4">
+                    <div class="shoji-frame kisi-belakang relative aspect-4/3 w-40 flex-none" style="--cols: 3; --rows: 3">
+                        <div class="relative z-10 h-full w-full p-2">
+                            <img
+                                v-if="preview"
+                                :src="preview"
+                                alt="Pratinjau"
+                                class="h-full w-full rounded object-cover shadow ring-1 ring-kayu/60"
+                            />
+                            <div
+                                v-else
+                                class="grid h-full w-full place-items-center rounded bg-washi/70 text-xs text-soga/60 ring-1 ring-kayu/40"
+                            >
+                                Belum ada foto
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="min-w-0 flex-1">
+                        <input
+                            type="file"
+                            accept="image/jpeg,image/png,image/webp"
+                            @change="onFile"
+                            class="block w-full text-sm file:mr-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-kayu-gelap file:px-4 file:py-2 file:text-sm file:font-semibold file:text-emas hover:file:bg-black"
+                        />
+                        <p class="mt-2 text-xs text-soga/60">JPG, PNG, atau WEBP, maksimal 4 MB.</p>
+                    </div>
+                </div>
+                <p v-if="form.errors.image" class="error-admin">{{ form.errors.image }}</p>
             </div>
 
-            <div class="flex flex-wrap gap-6">
-                <label class="flex items-center gap-2 text-sm">
-                    <input v-model="form.is_available" type="checkbox" />
+            <div class="flex flex-wrap gap-3">
+                <label
+                    class="flex cursor-pointer items-center gap-2 rounded-lg border border-soga/20 bg-white px-3 py-2 text-sm"
+                >
+                    <input v-model="form.is_available" type="checkbox" class="h-4 w-4 accent-emas" />
                     Tersedia
                 </label>
-                <label class="flex items-center gap-2 text-sm">
-                    <input v-model="form.is_featured" type="checkbox" />
+                <label
+                    class="flex cursor-pointer items-center gap-2 rounded-lg border border-soga/20 bg-white px-3 py-2 text-sm"
+                >
+                    <input v-model="form.is_featured" type="checkbox" class="h-4 w-4 accent-emas" />
                     Tampilkan di beranda (unggulan)
                 </label>
             </div>
 
-            <div class="flex gap-3">
-                <button
-                    type="submit"
-                    :disabled="form.processing"
-                    class="rounded-lg bg-stone-800 px-4 py-2 text-white disabled:opacity-50"
-                >
-                    Simpan
-                </button>
-                <Link href="/admin/menus" class="rounded-lg border px-4 py-2">Batal</Link>
+            <div class="flex gap-3 border-t border-soga/10 pt-5">
+                <button type="submit" :disabled="form.processing" class="btn btn-emas">Simpan</button>
+                <Link href="/admin/menus" class="btn btn-garis">Batal</Link>
             </div>
         </form>
     </AdminLayout>

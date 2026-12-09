@@ -217,3 +217,160 @@
         animation: none;
     }
 }
+
+/* ===== Komponen panel admin ===== */
+@layer components {
+    .panel {
+        background-color: var(--color-kertas);
+        border: 1px solid rgb(91 58 41 / 0.2);
+        border-top: 3px solid var(--color-emas);
+        border-radius: 0.75rem;
+        box-shadow: 0 1px 3px rgb(0 0 0 / 0.08);
+    }
+
+    .input-admin {
+        width: 100%;
+        border: 1px solid rgb(91 58 41 / 0.3);
+        border-radius: 0.5rem;
+        background-color: #fff;
+        padding: 0.55rem 0.75rem;
+        color: var(--color-soga-dark);
+        transition:
+            border-color 0.15s,
+            box-shadow 0.15s;
+    }
+
+    .input-admin:focus {
+        outline: none;
+        border-color: var(--color-emas);
+        box-shadow: 0 0 0 3px rgb(201 162 75 / 0.3);
+    }
+
+    .label-admin {
+        display: block;
+        margin-bottom: 0.25rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--color-soga);
+    }
+
+    .error-admin {
+        margin-top: 0.25rem;
+        font-size: 0.875rem;
+        color: var(--color-torii);
+    }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        border-radius: 0.5rem;
+        padding: 0.5rem 1rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition:
+            filter 0.15s,
+            background-color 0.15s,
+            color 0.15s,
+            transform 0.1s;
+    }
+
+    .btn:active {
+        transform: translateY(1px);
+    }
+
+    .btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    .btn-kecil {
+        padding: 0.3rem 0.7rem;
+        font-size: 0.8rem;
+    }
+
+    .btn-emas {
+        background: var(--color-emas);
+        color: #000;
+        box-shadow: 0 0 14px rgb(242 185 75 / 0.35);
+    }
+
+    .btn-emas:hover {
+        filter: brightness(1.1);
+    }
+
+    .btn-gelap {
+        background: var(--color-kayu-gelap);
+        color: var(--color-emas);
+        border: 1px solid rgb(201 162 75 / 0.5);
+    }
+
+    .btn-gelap:hover {
+        background: #000;
+    }
+
+    .btn-garis {
+        border: 1px solid rgb(91 58 41 / 0.35);
+        color: var(--color-soga);
+        background: transparent;
+    }
+
+    .btn-garis:hover {
+        border-color: var(--color-emas);
+        background: rgb(201 162 75 / 0.12);
+    }
+
+    .btn-bahaya {
+        border: 1px solid rgb(179 38 30 / 0.35);
+        color: var(--color-torii);
+        background: transparent;
+    }
+
+    .btn-bahaya:hover {
+        background: var(--color-torii);
+        color: #fff;
+    }
+
+    .tabel-admin {
+        width: 100%;
+        text-align: left;
+        font-size: 0.875rem;
+        border-collapse: collapse;
+    }
+
+    .tabel-admin thead th {
+        background: var(--color-kayu-gelap);
+        color: var(--color-emas);
+        padding: 0.75rem 1rem;
+        font-weight: 600;
+        letter-spacing: 0.03em;
+    }
+
+    .tabel-admin tbody td {
+        padding: 0.75rem 1rem;
+        border-bottom: 1px solid rgb(91 58 41 / 0.12);
+    }
+
+    .tabel-admin tbody tr:last-child td {
+        border-bottom: 0;
+    }
+
+    .tabel-admin tbody tr:hover {
+        background: rgb(201 162 75 / 0.08);
+    }
+
+    .kartu-stat {
+        transition:
+            transform 0.25s ease,
+            box-shadow 0.25s ease;
+    }
+}
+
+@media (hover: hover) {
+    .kartu-stat:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 14px 28px -12px rgb(201 162 75 / 0.55);
+    }
+}

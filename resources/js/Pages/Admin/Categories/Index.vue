@@ -1,12 +1,20 @@
 <script setup>
 import { Head, Link, router } from '@inertiajs/vue3';
 import AdminLayout from '../../../Layouts/AdminLayout.vue';
+import PageHeader from '../../../Components/PageHeader.vue';
+import { konfirmasi } from '../../../composables/useConfirm.js';
 
 defineProps({ categories: Array });
 
-const remove = (category) => {
-    if (confirm(`Hapus kategori "${category.name}"?`)) {
-        router.delete(`/admin/categories/${category.id}`);
+const remove = async (c) => {
+    const ya = await konfirmasi({
+        title: 'Hapus kategori ini?',
+        message: `Kategori "${c.name}" akan dihapus. Kategori yang masih punya menu tidak bisa dihapus.`,
+        confirmText: 'Ya, Hapus',
+    });
+
+    if (ya) {
+        router.delete(`/admin/categories/${c.id}`, { preserveScroll: true });
     }
 };
 </script>
@@ -15,44 +23,36 @@ const remove = (category) => {
     <Head title="Kategori" />
 
     <AdminLayout>
-        <div class="mb-4 flex items-center justify-between">
-            <h1 class="text-2xl font-bold">Kategori</h1>
-            <Link
-                href="/admin/categories/create"
-                class="rounded-lg bg-stone-800 px-4 py-2 text-sm text-white"
-            >
-                + Tambah Kategori
-            </Link>
-        </div>
+        <PageHeader title="Kategori" sub="Kelompokkan menu agar mudah dicari pelanggan">
+            <Link href="/admin/categories/create" class="btn btn-emas">+ Tambah Kategori</Link>
+        </PageHeader>
 
-        <div class="overflow-x-auto rounded-xl bg-white shadow">
-            <table class="w-full text-left text-sm">
-                <thead class="border-b bg-stone-50 text-stone-500">
+        <div class="panel overflow-x-auto">
+            <table class="tabel-admin">
+                <thead>
                     <tr>
-                        <th class="px-4 py-3">Urutan</th>
-                        <th class="px-4 py-3">Nama</th>
-                        <th class="px-4 py-3">Jumlah Menu</th>
-                        <th class="px-4 py-3 text-right">Aksi</th>
+                        <th>Urutan</th>
+                        <th>Nama</th>
+                        <th>Jumlah Menu</th>
+                        <th class="text-right">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
-                    <tr v-for="c in categories" :key="c.id" class="border-b last:border-0">
-                        <td class="px-4 py-3">{{ c.sort_order }}</td>
-                        <td class="px-4 py-3 font-medium">{{ c.name }}</td>
-                        <td class="px-4 py-3">{{ c.menus_count }}</td>
-                        <td class="px-4 py-3 text-right">
-                            <Link :href="`/admin/categories/${c.id}/edit`" class="mr-3 text-blue-600">
+                    <tr v-for="c in categories" :key="c.id">
+                        <td>{{ c.sort_order }}</td>
+                        <td class="font-medium">{{ c.name }}</td>
+                        <td>{{ c.menus_count }}</td>
+                        <td class="text-right whitespace-nowrap">
+                            <Link :href="`/admin/categories/${c.id}/edit`" class="btn btn-garis btn-kecil mr-2">
                                 Ubah
                             </Link>
-                            <button type="button" @click="remove(c)" class="text-red-600">
+                            <button type="button" @click="remove(c)" class="btn btn-bahaya btn-kecil">
                                 Hapus
                             </button>
                         </td>
                     </tr>
                     <tr v-if="categories.length === 0">
-                        <td colspan="4" class="px-4 py-6 text-center text-stone-500">
-                            Belum ada kategori.
-                        </td>
+                        <td colspan="4" class="!py-8 text-center text-soga/60">Belum ada kategori.</td>
                     </tr>
                 </tbody>
             </table>

@@ -1,6 +1,7 @@
 <script setup>
 import { Head, Link, useForm } from '@inertiajs/vue3';
 import AdminLayout from '../../../Layouts/AdminLayout.vue';
+import PageHeader from '../../../Components/PageHeader.vue';
 
 const props = defineProps({ category: Object });
 
@@ -22,45 +23,25 @@ const submit = () => {
     <Head :title="category ? 'Ubah Kategori' : 'Tambah Kategori'" />
 
     <AdminLayout>
-        <h1 class="mb-4 text-2xl font-bold">
-            {{ category ? 'Ubah Kategori' : 'Tambah Kategori' }}
-        </h1>
+        <PageHeader :title="category ? 'Ubah Kategori' : 'Tambah Kategori'" />
 
-        <form @submit.prevent="submit" class="max-w-md space-y-4 rounded-xl bg-white p-6 shadow">
+        <form @submit.prevent="submit" class="panel max-w-md space-y-4 p-6">
             <div>
-                <label class="mb-1 block text-sm font-medium">Nama kategori</label>
-                <input
-                    v-model="form.name"
-                    type="text"
-                    class="w-full rounded-lg border border-stone-300 px-3 py-2"
-                    autofocus
-                />
-                <p v-if="form.errors.name" class="mt-1 text-sm text-red-600">{{ form.errors.name }}</p>
+                <label class="label-admin">Nama kategori</label>
+                <input v-model="form.name" type="text" class="input-admin" autofocus />
+                <p v-if="form.errors.name" class="error-admin">{{ form.errors.name }}</p>
             </div>
 
             <div>
-                <label class="mb-1 block text-sm font-medium">Urutan tampil</label>
-                <input
-                    v-model="form.sort_order"
-                    type="number"
-                    min="0"
-                    class="w-full rounded-lg border border-stone-300 px-3 py-2"
-                />
-                <p class="mt-1 text-xs text-stone-500">Angka kecil tampil lebih dulu.</p>
-                <p v-if="form.errors.sort_order" class="mt-1 text-sm text-red-600">
-                    {{ form.errors.sort_order }}
-                </p>
+                <label class="label-admin">Urutan tampil</label>
+                <input v-model="form.sort_order" type="number" min="0" class="input-admin" />
+                <p class="mt-1 text-xs text-soga/60">Angka kecil tampil lebih dulu.</p>
+                <p v-if="form.errors.sort_order" class="error-admin">{{ form.errors.sort_order }}</p>
             </div>
 
             <div class="flex gap-3">
-                <button
-                    type="submit"
-                    :disabled="form.processing"
-                    class="rounded-lg bg-stone-800 px-4 py-2 text-white disabled:opacity-50"
-                >
-                    Simpan
-                </button>
-                <Link href="/admin/categories" class="rounded-lg border px-4 py-2">Batal</Link>
+                <button type="submit" :disabled="form.processing" class="btn btn-emas">Simpan</button>
+                <Link href="/admin/categories" class="btn btn-garis">Batal</Link>
             </div>
         </form>
     </AdminLayout>
