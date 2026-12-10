@@ -117,7 +117,7 @@ const submit = () => {
                             @change="onFile"
                             class="block w-full text-sm file:mr-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-kayu-gelap file:px-4 file:py-2 file:text-sm file:font-semibold file:text-emas hover:file:bg-black"
                         />
-                        <p class="mt-2 text-xs text-soga/60">JPG, PNG, atau WEBP, maksimal 4 MB.</p>
+                        <p class="mt-2 text-xs text-soga/60">JPG, PNG, atau WEBP, maksimal 8 MB.</p>
                     </div>
                 </div>
                 <p v-if="form.errors.image" class="error-admin">{{ form.errors.image }}</p>
